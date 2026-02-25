@@ -33,29 +33,14 @@ Future directions:
 
 ## User Story
 
-**As a developer**, I frequently ask my AI assistant for shell commands. Here's a typical interaction:
+| Before (Day 1) | After (Day 2) |
+|----------------|---------------|
+| **Me**: What's the command to view listening ports? | **Me**: What's the command to view listening ports? |
+| **AI**: `ss -tlnp` | **AI**: `ss -tlnp` — `-t` shows TCP, `-l` shows listening, `-n` shows numeric, `-p` shows process |
+| **Me**: Can you explain each parameter? | |
+| **AI**: Sure! `-t` shows TCP... | |
 
-> **Me**: What's the command to view listening ports?
->
-> **Assistant**: `ss -tlnp`
->
-> **Me**: Can you explain each parameter?
->
-> **Assistant**: Sure! `-t` shows TCP connections, `-l` shows only listening sockets, `-n` displays numeric addresses, `-p` shows the process using each socket.
-
-After this conversation, I realize: **the assistant should have explained the parameters in the first place**. My follow-up question was a signal that the initial response wasn't complete enough for my needs.
-
-**What I want**: The next time I (or someone like me) asks for a command, the assistant should proactively include parameter explanations — without being asked.
-
-**How Möbius achieves this**:
-
-1. The system captures this multi-turn conversation
-2. It recognizes my follow-up as a "refinement request" — implicit feedback that the first answer was incomplete
-3. It synthesizes a new training sample:
-   - **Input**: "What's the command to view listening ports?"
-   - **Ideal output**: "`ss -tlnp` — where `-t` shows TCP, `-l` shows listening, `-n` shows numeric, `-p` shows process"
-4. Tonight, the model trains on this sample
-5. Tomorrow, the model naturally provides more complete answers
+**Follow-up question = incomplete response signal.** Möbius captures this, synthesizes training sample, trains overnight. Next day: complete answers.
 
 ---
 
