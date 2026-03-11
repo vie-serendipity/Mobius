@@ -18,6 +18,7 @@ dependencies = [
 
 [project.optional-dependencies]
 gpu = [
+    "sglang>=0.5.2 ; sys_platform == 'linux'",
     "torch>=2.8.0,<2.10.0 ; sys_platform == 'linux'",
     "trl[vllm]>=0.27.2 ; sys_platform == 'linux'",
     "vllm>=0.12.0 ; sys_platform == 'linux'",

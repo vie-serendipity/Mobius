@@ -15,6 +15,7 @@ aiohttp==3.13.3
     #   aiohttp-cors
     #   fsspec
     #   ray
+    #   sglang
     #   vllm
 aiohttp-cors==0.8.1
     # via ray
@@ -245,7 +246,9 @@ interegular==0.3.3
 ipykernel==7.1.0
     # via mobius (pyproject.toml)
 ipython==8.38.0
-    # via ipykernel
+    # via
+    #   ipykernel
+    #   sglang
 jedi==0.19.2
     # via ipython
 jinja2==3.1.6
@@ -339,6 +342,7 @@ numpy==2.2.6
     #   pandas
     #   peft
     #   scipy
+    #   sglang
     #   torchvision
     #   transformers
     #   vllm
@@ -604,6 +608,7 @@ requests==2.32.5
     #   modelscope
     #   oss2
     #   ray
+    #   sglang
     #   tiktoken
     #   transformers
     #   trl
@@ -642,11 +647,15 @@ sentencepiece==0.2.1
 sentry-sdk==2.52.0
     # via fastapi-cloud-cli
 setproctitle==1.3.7
-    # via vllm
+    # via
+    #   sglang
+    #   vllm
 setuptools==82.0.0
     # via
     #   model-hosting-container-standards
     #   modelscope
+sglang==0.5.2
+    # via mobius (pyproject.toml)
 shellingham==1.5.4
     # via typer
 simplejson==3.20.2
@@ -719,6 +728,7 @@ tqdm==4.67.3
     #   modelscope
     #   openai
     #   peft
+    #   sglang
     #   transformers
     #   vllm
 traitlets==5.14.3

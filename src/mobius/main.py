@@ -56,7 +56,7 @@ def main():
 
     args = parser.parse_args()
 
-    from mobius.inference.vllm_server import VLLMServer
+    from mobius.inference.inference_server import VLLMServer
     from mobius.orchestrator.orchestrator import Orchestrator
     from mobius.proxy.server import ProxyServer
     from mobius.registry.model_registry import ModelRegistry
